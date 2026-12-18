@@ -1,0 +1,6 @@
+{
+  "name": "libx",
+  "version": "2.0.0",
+  "description": "Simulasi library internal versi 2.x (breaking API change)",
+  "main": "index.js"
+}

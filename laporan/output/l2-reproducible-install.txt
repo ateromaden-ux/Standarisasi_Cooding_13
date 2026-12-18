@@ -1,0 +1,76 @@
+================================================================================
+LATIHAN 2 — REPRODUCIBLE INSTALL
+================================================================================
+
+--- 1. npm ci #1 + SHA-256 seluruh file node_modules ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> npm ci
+
+added 68 packages, and audited 69 packages in 8s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+7 vulnerabilities (3 low, 1 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+Total file node_modules (l2-ci-1.sha256): 598
+
+--- 2. npm ci #2 + SHA-256 seluruh file node_modules ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> npm ci
+
+added 68 packages, and audited 69 packages in 6s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+7 vulnerabilities (3 low, 1 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+Total file node_modules (l2-ci-2.sha256): 598
+
+--- 3. Bandingkan SHA-256 (ci-1 vs ci-2) ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> git diff --no-index laporan/output/l2-ci-1.sha256 laporan/output/l2-ci-2.sha256
+(tidak ada perbedaan / output kosong)
+diff exit code (ci-1 vs ci-2): 0
+
+--- 4. Hapus node_modules, jalankan npm install (dengan package-lock.json masih ada) ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> Remove-Item -Recurse -Force node_modules; npm install
+
+added 68 packages, and audited 69 packages in 8s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+7 vulnerabilities (3 low, 1 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+Total file node_modules (l2-install.sha256): 598
+
+--- 5. Bandingkan SHA-256 (ci-1 vs install) ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> git diff --no-index laporan/output/l2-ci-1.sha256 laporan/output/l2-install.sha256
+(tidak ada perbedaan / output kosong)
+diff exit code (ci-1 vs install): 0
+
+--- 6. git status -s ---
+?? laporan/

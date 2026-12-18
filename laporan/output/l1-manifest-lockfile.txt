@@ -1,0 +1,34 @@
+================================================================================
+LATIHAN 1 — MANIFEST & LOCKFILE
+================================================================================
+
+--- Perintah 1 (ekuivalen PowerShell untuk grep -A3 '"node_modules/express"' package-lock.json) ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> Select-String -Path package-lock.json -Pattern '"node_modules/express"' -Context 0,3
+
+> package-lock.json:233:    "node_modules/express": {
+  package-lock.json:234:      "version": "4.18.2",
+  package-lock.json:235:      "resolved": "https://registry.npmjs.org/express/-/express-4.18.2.tgz",
+  package-lock.json:236:      "integrity": 
+"sha512-5/PsL6iGPdfQ/lKM1UuielYgv3BUoJfz1aUwU9vHZ+J7gyvwdQXFEBIEIaxeGf0GIcreATNyBExtalisDbuMqQ==",
+
+--- Perintah 2 (ekuivalen PowerShell untuk npm ls --all --parseable | wc -l) ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> $lsOutput = npm ls --all --parseable; ($lsOutput | Measure-Object -Line).Lines
+(15 baris pertama):
+C:\laragon\www\standarisasicooding\latihan-dependensi-build
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\express
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\accepts
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\array-flatten
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\body-parser
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\content-disposition
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\content-type
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\cookie-signature
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\cookie
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\debug
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\depd
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\encodeurl
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\escape-html
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\etag
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\node_modules\finalhandler
+
+Total baris:
+69

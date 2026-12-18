@@ -1,0 +1,2 @@
+node_modules/
+# package-lock.json sengaja TIDAK diabaikan agar reproducible

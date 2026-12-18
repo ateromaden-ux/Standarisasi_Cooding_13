@@ -1,0 +1,98 @@
+================================================================================
+TAHAP 0 — PERSIAPAN (BAGIAN A)
+================================================================================
+
+--- 1. Cek Versi Tool ---
+PS C:\laragon\www\standarisasicooding> node --version
+v24.19.0
+
+PS C:\laragon\www\standarisasicooding> npm --version
+11.17.0
+
+PS C:\laragon\www\standarisasicooding> git --version
+git version 2.53.0.windows.3
+
+PS C:\laragon\www\standarisasicooding> docker --version
+docker : The term 'docker' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that it is correct and try again.
+
+PS C:\laragon\www\standarisasicooding> nvm --version
+nvm : The term 'nvm' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that it is correct and try again.
+
+--- OS Info ---
+Caption        : Microsoft Windows 11 Home
+Version        : 10.0.26300
+OSArchitecture : 64-bit
+
+--- 2. Inisialisasi Git Repo ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> git init
+Initialized empty Git repository in C:/laragon/www/standarisasicooding/latihan-dependensi-build/.git/
+
+--- 3. Instalasi Dependensi (npm install) ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> npm install
+
+added 68 packages, and audited 69 packages in 53s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+7 vulnerabilities (3 low, 1 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+--- 4. Status Git Sebelum Commit ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> git status
+On branch master
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+	.nvmrc
+	Dockerfile
+	index.js
+	package-lock.json
+	package.json
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+--- 5. Stage & Initial Commit ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> git add .
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.nvmrc', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Dockerfile', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'index.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> git commit -m "Initial commit"
+[master (root-commit) 6919c88] Initial commit
+ 6 files changed, 886 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 .nvmrc
+ create mode 100644 Dockerfile
+ create mode 100644 index.js
+ create mode 100644 package-lock.json
+ create mode 100644 package.json
+
+--- 6. Verifikasi Log Commit ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> git log -1 --stat
+commit 6919c882335624a026d9a08f0e608a95977ce642
+Author: Madentra Gilardino Firmansyah <lordgaroxxx@gmail.com>
+Date:   Fri Dec 18 13:39:28 2026 +0700
+
+    Initial commit
+
+ .gitignore        |  13 +
+ .nvmrc            |   1 +
+ Dockerfile        |  24 ++
+ index.js          |  16 ++
+ package-lock.json | 820 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ package.json      |  12 +
+ 6 files changed, 886 insertions(+)

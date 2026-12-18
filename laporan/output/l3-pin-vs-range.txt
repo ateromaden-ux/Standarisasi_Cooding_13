@@ -1,0 +1,54 @@
+================================================================================
+LATIHAN 3 — PIN VS RANGE
+================================================================================
+
+--- Percobaan A: Range ("express": "^4.18.2"), hapus package-lock.json & node_modules ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> npm install
+
+added 68 packages, and audited 69 packages in 12s
+
+18 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> npm ls express
+latihan-dependensi-build@1.0.0 C:\laragon\www\standarisasicooding\latihan-dependensi-build
+`-- express@4.22.3
+
+--- Percobaan B: Exact ("express": "4.18.2"), hapus package-lock.json & node_modules ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> npm install
+
+added 68 packages, and audited 69 packages in 8s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+7 vulnerabilities (3 low, 1 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> npm ls express
+latihan-dependensi-build@1.0.0 C:\laragon\www\standarisasicooding\latihan-dependensi-build
+`-- express@4.18.2
+
+--- Verifikasi pengembalian ke versi exact ---
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> Get-Content package.json
+{
+  "name": "latihan-dependensi-build",
+  "version": "1.0.0",
+  "description": "Latihan standar pengelolaan dependensi dan build (Pertemuan 13)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "4.18.2"
+  }
+}

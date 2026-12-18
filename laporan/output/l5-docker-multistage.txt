@@ -1,0 +1,11 @@
+================================================================================
+LATIHAN 5 — DOCKER MULTI-STAGE
+================================================================================
+
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> docker --version
+docker : The term 'docker' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that it is correct and try again.
+
+PS C:\laragon\www\standarisasicooding\latihan-dependensi-build> docker info
+docker : The term 'docker' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that it is correct and try again.
+
+STATUS: TIDAK DAPAT DIEKSEKUSI LOKAL — Docker Desktop / Docker CLI belum terpasang di mesin Windows ini.

@@ -4,7 +4,10 @@
   "description": "Latihan standar pengelolaan dependensi dan build (Pertemuan 13)",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "build": "node --check index.js",
+    "test": "node --test tests/app.test.js",
+    "lint": "node scripts/lint.js"
   },
   "dependencies": {
     "express": "4.18.2"

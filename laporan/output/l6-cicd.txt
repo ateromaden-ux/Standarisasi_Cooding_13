@@ -1,0 +1,171 @@
+=== L6.1 git remote -v ===
+
+=== L6.2 npm ci (verifikasi sinkronisasi manifest & lockfile) ===
+
+added 68 packages, and audited 69 packages in 9s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+7 vulnerabilities (3 low, 1 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+=== L6.3 Simulasi job build, test, lint (sebelum error) ===
+
+> latihan-dependensi-build@1.0.0 build
+> node --check index.js
+
+build exit: 0
+
+> latihan-dependensi-build@1.0.0 test
+> node --test tests/app.test.js
+
+✔ GET / mengembalikan teks sambutan status 200 (244.9137ms)
+✔ GET /health mengembalikan JSON status ok (42.9553ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1605.2371
+test exit: 0
+
+> latihan-dependensi-build@1.0.0 lint
+> node scripts/lint.js
+
+Lint OK: 3 file JS, package.json valid, .nvmrc=20.11.1
+lint exit: 0
+
+=== L6.4 Simulasi job security-audit ===
+# npm audit report
+
+body-parser  <=1.20.8 || 2.0.0-beta.1 - 2.0.2
+Severity: high
+body-parser vulnerable to denial of service when url encoding is enabled - https://github.com/advisories/GHSA-qwcr-r2fm-qrc7
+body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement - https://github.com/advisories/GHSA-v422-hmwv-36x6
+body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body - https://github.com/advisories/GHSA-27r3-jxmh-p828
+Depends on vulnerable versions of qs
+fix available via `npm audit fix --force`
+Will install express@4.22.3, which is outside the stated dependency range
+node_modules/body-parser
+  express  <=4.22.2 || 5.0.0-alpha.1 - 5.0.1
+  Depends on vulnerable versions of body-parser
+  Depends on vulnerable versions of cookie
+  Depends on vulnerable versions of path-to-regexp
+  Depends on vulnerable versions of qs
+  Depends on vulnerable versions of send
+  Depends on vulnerable versions of serve-static
+  node_modules/express
+
+cookie  <0.7.0
+cookie accepts cookie name, path, and domain with out of bounds characters - https://github.com/advisories/GHSA-pxg6-pf52-xh8x
+fix available via `npm audit fix --force`
+Will install express@4.22.3, which is outside the stated dependency range
+node_modules/cookie
+
+
+path-to-regexp  <=0.1.12
+Severity: high
+path-to-regexp outputs backtracking regular expressions - https://github.com/advisories/GHSA-9wv6-86v2-598j
+path-to-regexp contains a ReDoS - https://github.com/advisories/GHSA-rhx6-c78j-4q9w
+path-to-regexp vulnerable to Regular Expression Denial of Service via multiple route parameters - https://github.com/advisories/GHSA-37ch-88jc-xwx2
+fix available via `npm audit fix --force`
+Will install express@4.22.3, which is outside the stated dependency range
+node_modules/path-to-regexp
+
+qs  <=6.16.0
+Severity: moderate
+qs's arrayLimit bypass in comma parsing allows denial of service - https://github.com/advisories/GHSA-w7fw-mjwx-w883
+qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion - https://github.com/advisories/GHSA-6rw7-vpxm-498p
+qs: Denial of Service via Attacker Controlled isBuffer - https://github.com/advisories/GHSA-4mjr-xmp4-gh2g
+qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS) - https://github.com/advisories/GHSA-6pq8-jhm2-2vcw
+fix available via `npm audit fix --force`
+Will install express@4.22.3, which is outside the stated dependency range
+node_modules/qs
+
+send  <0.19.0
+send vulnerable to template injection that can lead to XSS - https://github.com/advisories/GHSA-m6fv-jmcg-4jfg
+fix available via `npm audit fix --force`
+Will install express@4.22.3, which is outside the stated dependency range
+node_modules/send
+  serve-static  <=1.16.0
+  Depends on vulnerable versions of send
+  node_modules/serve-static
+
+
+7 vulnerabilities (3 low, 1 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+audit exit: 1
+
+=== L6.5 Simulasi kegagalan sengaja (syntax error di index.js) ===
+
+> latihan-dependensi-build@1.0.0 build
+> node --check index.js
+
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\index.js:23
+
+
+
+SyntaxError: Unexpected end of input
+    at wrapSafe (node:internal/modules/cjs/loader:1804:18)
+    at checkSyntax (node:internal/main/check_syntax:76:3)
+
+Node.js v24.19.0
+build-broken exit: 1
+
+> latihan-dependensi-build@1.0.0 lint
+> node scripts/lint.js
+
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\index.js:23
+
+
+
+SyntaxError: Unexpected end of input
+    at wrapSafe (node:internal/modules/cjs/loader:1804:18)
+    at checkSyntax (node:internal/main/check_syntax:76:3)
+
+Node.js v24.19.0
+Lint gagal pada syntax check: index.js
+lint-broken exit: 1
+
+=== L6.6 Pemulihan index.js & verifikasi ulang ===
+
+> latihan-dependensi-build@1.0.0 build
+> node --check index.js
+
+build-recovered exit: 0
+
+> latihan-dependensi-build@1.0.0 test
+> node --test tests/app.test.js
+
+✔ GET / mengembalikan teks sambutan status 200 (184.3103ms)
+✔ GET /health mengembalikan JSON status ok (36.955ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1400.3111
+test-recovered exit: 0
+
+> latihan-dependensi-build@1.0.0 lint
+> node scripts/lint.js
+
+Lint OK: 3 file JS, package.json valid, .nvmrc=20.11.1
+lint-recovered exit: 0

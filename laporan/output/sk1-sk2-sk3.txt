@@ -1,0 +1,206 @@
+================ SK1: DEPENDENCY HELL ================
+
+added 1 package in 4s
+[service-a] menggunakan libx@1.2.0 -> IDR 150,000 (libx@1.2.0)
+
+added 1 package in 4s
+[service-b] menggunakan libx@2.0.0 -> USD 99.50 (libx@2.0.0)
+=== Simulasi Konflik Jika Dipaksa Satu Versi (libx@2.0.0 untuk service-a) ===
+ERROR runtime terdeteksi: TypeError: libx@2.0.0 membutuhkan parameter objek { amount: number, currency }
+
+================ SK2: BUILD TIDAK REPRODUCIBLE ================
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'sk2-app@1.0.0',
+npm warn EBADENGINE   required: { node: '>=20.11.1 <21.0.0' },
+npm warn EBADENGINE   current: { node: 'v24.19.0', npm: '11.17.0' }
+npm warn EBADENGINE }
+
+up to date in 7s
+
+=== Diagnosis 5 Langkah: SEBELUM (broken) ===
+[FAIL] 1. Lockfile ter-commit & tidak di-ignore -> package-lock.json hilang/di-ignore
+[FAIL] 2. Gunakan npm ci (bukan npm install) -> Masih memakai npm install
+[FAIL] 3. Pin versi Node via .nvmrc & node-version-file -> .nvmrc tidak ada / pakai latest
+[FAIL] 4. Cache key berbasis lockfile -> Tidak ada cache berbasis lockfile
+[FAIL] 5. Environment variable eksplisit (NODE_ENV) -> NODE_ENV tidak diset eksplisit
+Skor: 0/5
+
+=== Diagnosis 5 Langkah: SESUDAH (fixed) ===
+[PASS] 1. Lockfile ter-commit & tidak di-ignore -> package-lock.json ada dan dilacak
+[PASS] 2. Gunakan npm ci (bukan npm install) -> Memakai npm ci
+[PASS] 3. Pin versi Node via .nvmrc & node-version-file -> .nvmrc dipakai oleh setup-node
+[PASS] 4. Cache key berbasis lockfile -> Cache terikat ke package-lock.json
+[PASS] 5. Environment variable eksplisit (NODE_ENV) -> NODE_ENV=production eksplisit
+Skor: 5/5
+
+=== SK2 git diff --no-index broken vs fixed (kecuali package-lock.json) ===
+warning: in the working copy of 'simulasi/sk2-non-reproducible/broken/.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'simulasi/sk2-non-reproducible/fixed/.gitignore', LF will be replaced by CRLF the next time Git touches it
+diff --git a/simulasi/sk2-non-reproducible/broken/.gitignore b/simulasi/sk2-non-reproducible/fixed/.gitignore
+index 504afef..be3a93e 100644
+--- a/simulasi/sk2-non-reproducible/broken/.gitignore
++++ b/simulasi/sk2-non-reproducible/fixed/.gitignore
+@@ -1,2 +1,2 @@
+ node_modules/
+-package-lock.json
++# package-lock.json sengaja TIDAK diabaikan agar reproducible
+warning: in the working copy of 'simulasi/sk2-non-reproducible/broken/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'simulasi/sk2-non-reproducible/fixed/package.json', LF will be replaced by CRLF the next time Git touches it
+diff --git a/simulasi/sk2-non-reproducible/broken/package.json b/simulasi/sk2-non-reproducible/fixed/package.json
+index b4c8a9b..4ac645a 100644
+--- a/simulasi/sk2-non-reproducible/broken/package.json
++++ b/simulasi/sk2-non-reproducible/fixed/package.json
+@@ -1,7 +1,10 @@
+ {
+   "name": "sk2-app",
+   "version": "1.0.0",
++  "engines": {
++    "node": ">=20.11.1 <21.0.0"
++  },
+   "dependencies": {
+-    "express": "^4.18.2"
++    "express": "4.18.2"
+   }
+ }
+warning: in the working copy of 'simulasi/sk2-non-reproducible/broken/.github/workflows/ci.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'simulasi/sk2-non-reproducible/fixed/.github/workflows/ci.yml', LF will be replaced by CRLF the next time Git touches it
+diff --git a/simulasi/sk2-non-reproducible/broken/.github/workflows/ci.yml b/simulasi/sk2-non-reproducible/fixed/.github/workflows/ci.yml
+index 26e7af7..a86810d 100644
+--- a/simulasi/sk2-non-reproducible/broken/.github/workflows/ci.yml
++++ b/simulasi/sk2-non-reproducible/fixed/.github/workflows/ci.yml
+@@ -1,12 +1,16 @@
+-name: Broken CI
++name: Reproducible CI
+ on: [push]
+ jobs:
+   build:
+     runs-on: ubuntu-latest
++    env:
++      NODE_ENV: production
+     steps:
+       - uses: actions/checkout@v4
+       - uses: actions/setup-node@v4
+         with:
+-          node-version: 'latest'
+-      - run: npm install
++          node-version-file: '.nvmrc'
++          cache: 'npm'
++          cache-dependency-path: 'package-lock.json'
++      - run: npm ci
+       - run: npm test
+
+================ SK3: DEPENDENSI RENTAN ================
+
+added 69 packages, and audited 70 packages in 12s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+8 vulnerabilities (3 low, 1 moderate, 4 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+Summary: {"info":0,"low":3,"moderate":1,"high":4,"critical":0,"total":8}
+| Paket | Severity | Tipe | Fix Non-Breaking? | Target Fix | Advisory Utama |
+|---|---|---|---|---|---|
+| `body-parser` | high | Transitive | Ya (Minor/Patch, di luar pin exact) | `express@4.22.3` | GHSA-qwcr-r2fm-qrc7, GHSA-v422-hmwv-36x6, GHSA-27r3-jxmh-p828 |
+| `cookie` | low | Transitive | Ya (Minor/Patch, di luar pin exact) | `express@4.22.3` | GHSA-pxg6-pf52-xh8x |
+| `express` | high | Direct | Ya (Minor/Patch, di luar pin exact) | `express@4.22.3` | GHSA-qw6h-vgh9-j6wx, GHSA-rv95-896h-c2vc |
+| `lodash` | high | Direct | Ya (Minor/Patch, di luar pin exact) | `lodash@4.18.1` | GHSA-35jh-r3h4-6jhm, GHSA-p6mc-m468-83gw, GHSA-29mw-wpgm-hmr9, GHSA-r5fr-rjxr-66jc, GHSA-xxjr-mmjv-4gpg |
+| `path-to-regexp` | high | Transitive | Ya (Minor/Patch, di luar pin exact) | `express@4.22.3` | GHSA-9wv6-86v2-598j, GHSA-rhx6-c78j-4q9w, GHSA-37ch-88jc-xwx2 |
+| `qs` | moderate | Transitive | Ya (Minor/Patch, di luar pin exact) | `express@4.22.3` | GHSA-w7fw-mjwx-w883, GHSA-6rw7-vpxm-498p, GHSA-4mjr-xmp4-gh2g, GHSA-6pq8-jhm2-2vcw |
+| `send` | low | Transitive | Ya (Minor/Patch, di luar pin exact) | `express@4.22.3` | GHSA-m6fv-jmcg-4jfg |
+| `serve-static` | low | Transitive | Ya (via parent/update) | `auto` | GHSA-cm22-4g7w-348p |
+--- Tahap 1: Update lodash -> 4.18.1 --save-exact ---
+
+changed 1 package, and audited 70 packages in 9s
+
+13 packages are looking for funding
+  run `npm fund` for details
+
+7 vulnerabilities (3 low, 1 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+# npm audit report
+
+body-parser  <=1.20.8 || 2.0.0-beta.1 - 2.0.2
+Severity: high
+body-parser vulnerable to denial of service when url encoding is enabled - https://github.com/advisories/GHSA-qwcr-r2fm-qrc7
+body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement - https://github.com/advisories/GHSA-v422-hmwv-36x6
+body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body - https://github.com/advisories/GHSA-27r3-jxmh-p828
+Depends on vulnerable versions of qs
+fix available via `npm audit fix --force`
+Will install express@4.22.3, which is outside the stated dependency range
+node_modules/body-parser
+  express  <=4.22.2 || 5.0.0-alpha.1 - 5.0.1
+  Depends on vulnerable versions of body-parser
+  Depends on vulnerable versions of cookie
+  Depends on vulnerable versions of path-to-regexp
+  Depends on vulnerable versions of qs
+  Depends on vulnerable versions of send
+  Depends on vulnerable versions of serve-static
+  node_modules/express
+
+cookie  <0.7.0
+cookie accepts cookie name, path, and domain with out of bounds characters - https://github.com/advisories/GHSA-pxg6-pf52-xh8x
+fix available via `npm audit fix --force`
+Will install express@4.22.3, which is outside the stated dependency range
+node_modules/cookie
+
+
+path-to-regexp  <=0.1.12
+Severity: high
+path-to-regexp outputs backtracking regular expressions - https://github.com/advisories/GHSA-9wv6-86v2-598j
+path-to-regexp contains a ReDoS - https://github.com/advisories/GHSA-rhx6-c78j-4q9w
+path-to-regexp vulnerable to Regular Expression Denial of Service via multiple route parameters - https://github.com/advisories/GHSA-37ch-88jc-xwx2
+fix available via `npm audit fix --force`
+Will install express@4.22.3, which is outside the stated dependency range
+node_modules/path-to-regexp
+
+qs  <=6.16.0
+Severity: moderate
+qs's arrayLimit bypass in comma parsing allows denial of service - https://github.com/advisories/GHSA-w7fw-mjwx-w883
+qs's arrayLimit bypass in its bracket notation allows DoS via memory exhaustion - https://github.com/advisories/GHSA-6rw7-vpxm-498p
+qs: Denial of Service via Attacker Controlled isBuffer - https://github.com/advisories/GHSA-4mjr-xmp4-gh2g
+qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS) - https://github.com/advisories/GHSA-6pq8-jhm2-2vcw
+fix available via `npm audit fix --force`
+Will install express@4.22.3, which is outside the stated dependency range
+node_modules/qs
+
+send  <0.19.0
+send vulnerable to template injection that can lead to XSS - https://github.com/advisories/GHSA-m6fv-jmcg-4jfg
+fix available via `npm audit fix --force`
+Will install express@4.22.3, which is outside the stated dependency range
+node_modules/send
+  serve-static  <=1.16.0
+  Depends on vulnerable versions of send
+  node_modules/serve-static
+
+
+7 vulnerabilities (3 low, 1 moderate, 3 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+--- Tahap 2: Update express -> 4.22.3 --save-exact ---
+
+changed 14 packages, and audited 70 packages in 5s
+
+18 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+found 0 vulnerabilities

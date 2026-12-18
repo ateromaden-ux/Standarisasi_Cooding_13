@@ -1,0 +1,95 @@
+=== 1. Lockfile ter-commit ===
+package-lock.json
+
+=== 2. .nvmrc & ci.yml ===
+20.11.1
+
+.github\workflows\ci.yml:9:concurrency:
+.github\workflows\ci.yml:24:          node-version-file: '.nvmrc'
+.github\workflows\ci.yml:25:          cache: 'npm'
+.github\workflows\ci.yml:26:          cache-dependency-path: 'package-lock.json'
+.github\workflows\ci.yml:29:        run: npm ci
+.github\workflows\ci.yml:45:          node-version-file: '.nvmrc'
+.github\workflows\ci.yml:46:          cache: 'npm'
+.github\workflows\ci.yml:47:          cache-dependency-path: 'package-lock.json'
+.github\workflows\ci.yml:50:        run: npm ci
+.github\workflows\ci.yml:66:          node-version-file: '.nvmrc'
+.github\workflows\ci.yml:67:          cache: 'npm'
+.github\workflows\ci.yml:68:          cache-dependency-path: 'package-lock.json'
+.github\workflows\ci.yml:71:        run: npm ci
+.github\workflows\ci.yml:87:          node-version-file: '.nvmrc'
+.github\workflows\ci.yml:88:          cache: 'npm'
+.github\workflows\ci.yml:89:          cache-dependency-path: 'package-lock.json'
+.github\workflows\ci.yml:92:        run: npm ci
+
+=== 3. Dockerfile multi-stage + npm ci ===
+Dockerfile:2:FROM node:20.11.1-alpine AS builder
+Dockerfile:6:COPY package*.json ./
+Dockerfile:7:RUN npm ci --omit=dev
+Dockerfile:10:COPY . .
+Dockerfile:13:FROM node:20.11.1-alpine AS runtime
+Dockerfile:17:COPY --from=builder /app/node_modules ./node_modules
+Dockerfile:18:COPY --from=builder /app/package*.json ./
+Dockerfile:19:COPY --from=builder /app/index.js ./
+
+=== 4. Local build, test, lint ===
+
+> latihan-dependensi-build@1.0.0 build
+> node --check index.js
+
+
+> latihan-dependensi-build@1.0.0 test
+> node --test tests/app.test.js
+
+✔ GET / mengembalikan teks sambutan status 200 (211.5917ms)
+✔ GET /health mengembalikan JSON status ok (58.1769ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1577.6971
+
+> latihan-dependensi-build@1.0.0 lint
+> node scripts/lint.js
+
+Lint OK: 3 file JS, package.json valid, .nvmrc=20.11.1
+
+=== 5. git status (sebelum commit) ===
+ M index.js
+ M package.json
+?? .github/
+?? CHANGELOG.md
+?? docs/
+?? laporan/
+?? scripts/
+?? simulasi/
+?? tests/
+
+=== 6. Daftar file laporan ===
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\l1-manifest-lockfile.md
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\l2-reproducible-install.md
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\l3-pin-vs-range.md
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\l4-audit-keamanan.md
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\l5-docker-multistage.md
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\l6-cicd.md
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\sk1-dependency-hell.md
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\sk2-non-reproducible.md
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\sk3-dependensi-rentan.md
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\tahap-0-persiapan.md
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\output\l1-manifest-lockfile.txt
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\output\l2-ci-1.sha256
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\output\l2-ci-2.sha256
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\output\l2-install.sha256
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\output\l2-reproducible-install.txt
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\output\l3-pin-vs-range.txt
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\output\l4-audit-keamanan.txt
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\output\l4-audit-with-lodash.json
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\output\l5-docker-multistage.txt
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\output\l6-cicd.txt
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\output\sk1-sk2-sk3.txt
+C:\laragon\www\standarisasicooding\latihan-dependensi-build\laporan\output\tahap-0-persiapan.txt
+
+

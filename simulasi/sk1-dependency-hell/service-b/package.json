@@ -1,0 +1,12 @@
+{
+  "name": "service-b",
+  "version": "1.0.0",
+  "description": "Service B yang bergantung pada libx@2.x",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "libx": "file:../packages/libx-v2"
+  }
+}
