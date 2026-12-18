@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Environment & logs
+.env
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+
+# CATATAN: JANGAN abaikan package-lock.json agar build selalu reproducible
